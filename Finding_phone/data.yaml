@@ -1,0 +1,5 @@
+path: C:/Users/NISHVANTH/OneDrive/Desktop/Projectcv/manual_annotations
+train: train/images
+val: val/images
+nc: 1
+names: ["phone"]

@@ -1,0 +1,3 @@
+import os
+API_KEY = os.environ.get("GEMINI_API_KEY", "")
+MODEL_NAME = 'gemini-1.5-flash'
