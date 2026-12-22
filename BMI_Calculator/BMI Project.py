@@ -1,10 +1,11 @@
 username=input("Enter your Name: ")
 weight_kgs =float(input("Enter your Weight in Kg: "))
 height_m =float(input("Enter your Height in metre: "))
-BMI=weight_kgs/(height_m**2)
-print(BMI)
 
-if BMI>0:
+if weight_kgs>0 and height_m>0:
+    BMI=weight_kgs/(height_m**2)
+    print(BMI)
+
     if BMI<18.5:
         print(username+", You are underweight")
         print("Try to increase your weight")

@@ -28,9 +28,18 @@ app_line = Label(top_frame, text = "", width=400, height=1, padx=0, anchor="cent
 app_line.place(x=0, y=35)
 
 def calculate():
-    weight = float(e_weight.get())
-    height = float(e_height.get()) ** 2
-    result = weight / height
+    try:
+        weight = float(e_weight.get())
+        height = float(e_height.get())
+    except ValueError:
+        weight = height = 0
+
+    if weight <= 0 or height <= 0:
+        l_result['text'] = "---"
+        l_result_text['text'] = "Enter a weight and height above 0"
+        return
+
+    result = weight / height ** 2
 
     if result < 18.5:
         l_result_text['text'] = "Your BMI is: Underweight"

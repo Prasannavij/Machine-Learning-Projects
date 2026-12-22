@@ -17,8 +17,14 @@ def calculate_home_loan_eligibility(details):
     if details['age'] < min_age or details['age'] > max_age:
         return False, "Age is not within the eligible range for a Home Loan."
 
+    if details['income'] <= 0:
+        return False, "Income must be greater than zero."
+
     # Calculate DTI (Debt-to-Income) ratio
     dti_ratio = (details['existing_debts'] / details['income']) * 100
+
+    if details['property_value'] <= 0:
+        return False, "Property value must be greater than zero."
 
     # Calculate LTV (Loan-to-Value) ratio
     ltv_ratio = (details['loan_amount'] / details['property_value']) * 100
@@ -58,6 +64,9 @@ def calculate_personal_loan_eligibility(details):
     if details['age'] < min_age or details['age'] > max_age:
         return False, "Age is not within the eligible range for a Personal Loan."
 
+    if details['income'] <= 0:
+        return False, "Income must be greater than zero."
+
     # Calculate DTI (Debt-to-Income) ratio
     dti_ratio = (details['existing_debts'] / details['income']) * 100
 
@@ -90,8 +99,14 @@ def calculate_vehicle_loan_eligibility(details):
     if details['age'] < min_age or details['age'] > max_age:
         return False, "Age is not within the eligible range for a Vehicle Loan."
 
+    if details['income'] <= 0:
+        return False, "Income must be greater than zero."
+
     # Calculate DTI (Debt-to-Income) ratio
     dti_ratio = (details['existing_debts'] / details['income']) * 100
+
+    if details['vehicle_value'] <= 0:
+        return False, "Vehicle value must be greater than zero."
 
     # Calculate LTV (Loan-to-Value) ratio
     ltv_ratio = (details['loan_amount'] / details['vehicle_value']) * 100
@@ -131,8 +146,14 @@ def calculate_educational_loan_eligibility(details):
 
     # Calculate debt-to-income ratio
     if details["has_parents"]:
+        if details['family_income'] <= 0:
+            return False, "Family income must be greater than zero."
+
         debt_to_income_ratio = details["family_existing_debts"] / details["family_income"]
     else:
+        if details['loan_amount'] <= 0:
+            return False, "Loan amount must be greater than zero."
+
         debt_to_income_ratio = details["existing_debts"] / details["loan_amount"]
 
     if details["has_parents"]:
@@ -167,6 +188,12 @@ def calculate_business_loan_eligibility(details):
     # Age check
     if details["age"] < min_age:
         return False, f"Applicant must be at least {min_age} years old for a Business Loan."
+
+    if details["business_age"] <= 0:
+        return False, "The business must have been operating for at least 1 year."
+
+    if details['loan_amount'] <= 0:
+        return False, "Loan amount must be greater than zero."
 
     # Calculate DSCR (Debt Service Coverage Ratio)
     total_debt_service = details["existing_debts"] * 12 + (details["loan_amount"] / details["business_age"])  # Approximation
