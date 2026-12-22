@@ -32,16 +32,16 @@ def calculate():
     height = float(e_height.get()) ** 2
     result = weight / height
 
-    if result < 18.4:
+    if result < 18.5:
         l_result_text['text'] = "Your BMI is: Underweight"
-    elif result >= 18.5 and result < 24.9:
+    elif result < 25:
          l_result_text['text'] = "Your BMI is: Normal"
-    elif result >=25 and result <29.9:
+    elif result < 30:
          l_result_text['text'] = "Your BMI is: Overweight"
     else:
          l_result_text['text'] = "Your BMI is: Obesity"
 
-    l_result['text'] = "{:.{}f}".format(result)
+    l_result['text'] = "{:.2f}".format(result)
 
 l_weight = Label(down_frame, text = "Enter your weight", height=1, padx=0, anchor="center", font=("Ivy 10 bold"), bg=co1, fg=co0)
 l_weight.grid(row=0, column=0, columnspan=1, pady=10, padx=3)

@@ -5,15 +5,15 @@ BMI=weight_kgs/(height_m**2)
 print(BMI)
 
 if BMI>0:
-    if BMI<=18.4:
+    if BMI<18.5:
         print(username+", You are underweight")
         print("Try to increase your weight")
-    if 18.5<=BMI<=24.9:
+    elif BMI<25:
         print(username+", You are normal")
-    if 25.0<=BMI<=39.9:
+    elif BMI<30:
         print(username+", You are Overweight")
         print("try to reduce your weight")
-    if BMI>=40.0:
+    else:
         print(username+", You are Obese")
         print("try to reduce your weight")
 else:

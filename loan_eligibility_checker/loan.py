@@ -159,14 +159,14 @@ def calculate_educational_loan_eligibility(details):
     return True, "Eligible for the loan."
 
 def calculate_business_loan_eligibility(details):
-    min_business_age = 23  # Minimum business age in years
+    min_age = 23  # Minimum applicant age in years
     min_credit_score = 650  # Minimum credit score requirement
     min_dscr = 1.25  # Minimum Debt Service Coverage Ratio (DSCR)
     max_ltv = 80  # Maximum Loan-to-Value ratio in percentage
 
     # Age check
-    if details["business_age"] > min_business_age:
-        return False, "Business age is below the minimum required for a Business Loan."
+    if details["age"] < min_age:
+        return False, f"Applicant must be at least {min_age} years old for a Business Loan."
 
     # Calculate DSCR (Debt Service Coverage Ratio)
     total_debt_service = details["existing_debts"] * 12 + (details["loan_amount"] / details["business_age"])  # Approximation
@@ -298,9 +298,9 @@ def educational_loan():
             }
         
         # Handle the loan eligibility logic here
-        eligible = calculate_educational_loan_eligibility(details)
+        eligible, message = calculate_educational_loan_eligibility(details)
 
-        return render_template('result.html', eligibility=eligible)
+        return render_template('result.html', eligible=eligible, message=message)
     return render_template('educational_loan.html')
 
 
@@ -309,6 +309,7 @@ def educational_loan():
 def business_loan():
     if request.method == 'POST':
         details = {
+            'age': int(request.form['age']),
             'business_revenue': float(request.form['business_revenue']),
             'business_profit': float(request.form['business_profit']),
             'credit_score': int(request.form['credit_score']),
