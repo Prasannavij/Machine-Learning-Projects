@@ -37,11 +37,13 @@ These datasets are not in the repo. Put the CSV files next to the notebook befor
 | [Predicting Wine Quality](Predicting%20Wine%20Quality%20%28Ridge%20and%20Lasso%20Regression%29.ipynb) | Ridge and lasso regression | `WineQT.csv` |
 | [Predicting Disease](Predicting%20Disease%20%28Elastic%20Net%20Regression%29.ipynb) | Elastic net regression | `dataset.csv`, `Symptom-severity.csv`, `symptom_Description.csv`, `symptom_precaution.csv` |
 
-### Desktop apps
+### Desktop and web apps
 
 | Project | What it does | Main tools |
 |---|---|---|
 | [draw_floorplan](draw_floorplan) | Generates room floor plans with doors and windows. Earlier versions are in `old/` and `new/` | Tkinter, OpenCV, Pillow |
+| [loan_eligibility_checker](loan_eligibility_checker) | Web app that checks eligibility for home, personal, vehicle, educational, and business loans using fixed rules | Flask |
+| [BMI_Calculator](BMI_Calculator) | Works out your body mass index and category. Has a console version and a desktop version | Tkinter |
 | [Riddler_Chatbot.py](Riddler_Chatbot.py) | Simple question-and-answer chatbot. Needs a `knowledge.json` file, which is not in the repo | Tkinter |
 
 ## Getting started
@@ -68,6 +70,8 @@ Activate the environment with `.venv\Scripts\activate` on Windows, or `source .v
 | Face recognition | `pip install notebook opencv-python numpy scikit-learn tensorflow` |
 | Finding_phone | `pip install notebook ultralytics opencv-python` |
 | draw_floorplan | `pip install opencv-python numpy pillow` |
+| loan_eligibility_checker | `pip install flask` |
+| BMI_Calculator | Nothing extra |
 
 ## Running the apps
 
@@ -79,6 +83,9 @@ Run each app from inside its own folder, because the scripts use relative file p
 | Virtual_Calculator | `Virtual_Calculator/virtual_calc` | `python main.py` |
 | resume_summarizer | `resume_summarizer` | `streamlit run app.py` |
 | draw_floorplan | `draw_floorplan` | `python main.py` |
+| loan_eligibility_checker | `loan_eligibility_checker` | `python loan.py` |
+| BMI_Calculator (desktop) | `BMI_Calculator` | `python "BMI using tKinter.py"` |
+| BMI_Calculator (console) | `BMI_Calculator` | `python "BMI Project.py"` |
 
 Open notebooks with `jupyter notebook`.
 
